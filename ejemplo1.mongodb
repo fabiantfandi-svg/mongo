@@ -1,0 +1,54 @@
+use ("turnos_db");
+
+db.createCollection("users");
+db.createCollection("appointments");
+db.createCollection("services");
+
+db.getCollectionNames();
+
+db.users.insertOne({
+    full_name : "Juan Perez",
+    email: "juanperez@example.com",
+    phone: "+57 3001234567",
+    create_at: new Date(),
+})
+
+db.users.find()
+
+db.users.insertMany([
+  {
+    full_name: "Ana Gómez",
+    email: "ana.gomez@example.com",
+    phone: "+57 3011112233",
+    created_at: new Date(),
+  },
+  {
+    full_name: "Carlos López",
+    email: "carlos.lopez@example.com",
+    phone: "+57 3022223344",
+    created_at: new Date(),
+  },
+  {
+    full_name: "María Rodríguez",
+    email: "maria.rodriguez@example.com",
+    phone: "+57 3033334455",
+    created_at: new Date(),
+  },
+]); 
+
+db.users.find({},{full_name: 1 ,email: 1});
+
+db.users.find({email : "ana.gomez@example.com"})
+
+db.users.updateOne(
+    {
+        email: "ana.gomez@gmail.com"
+    },
+    {
+        $set: {phone: "+57 3010001111"}
+    },
+);
+
+db.users.updateMany({},{ $set: { active: true} });
+
+db.user.deleteOne({email: "ana.gomez@example.com"});
